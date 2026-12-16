@@ -40,6 +40,9 @@ describe("openapi contract", () => {
     // out of the others (docs/api.md); one that applies but is empty is `null`. Only fields the
     // server really omits belong here. Integration tests check every response against these schemas.
     const sometimesOmitted = [
+      "Rule.filterValues", // only on a filter rule
+      "FilterItem.description", // only on an item that has one
+      "RulePolicyProblem.needs", // only on a problem one item fixes
       "Health.apiVersion", // always sent, but servers before 0.41.0 leave it out: required would raise x-min-server
       "Health.minApiVersion", // only with ?clientType= naming a client type this server knows
       "Health.revision", // only when the database answered
